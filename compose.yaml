@@ -1,0 +1,10 @@
+
+services:
+  jupyter:
+    build: .  # build image from the Dockerfile in current directory
+    container_name: jupyter_lab_container
+    ports:
+      - "8888:8888"  #maps container port 8888 to host port 8888
+    volumes:
+     - ./app:/app  # mounts local app/ folder into container's /app
+    tty: true    # keep the container running interactively
